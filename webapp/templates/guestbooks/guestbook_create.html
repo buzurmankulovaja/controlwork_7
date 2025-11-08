@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Add new Guestbook{% endblock %}
+
+{% block nav %}
+{% endblock %}
+
+{% block content %}
+    <h1>Add new Guestbook</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+        {% include 'partial/form.html' with button_text='Add' %}
+    </form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    <title>Update Guestbook</title>
+{% endblock %}
+
+{% block nav %}
+{% endblock %}
+
+{% block content %}
+    <h1>Update Guestbook {{ object.title }}</h1>
+    <form action="" method="post">
+        {% include 'partial/form.html' with button_text='Save' %}
+    </form>
+{% endblock %}
