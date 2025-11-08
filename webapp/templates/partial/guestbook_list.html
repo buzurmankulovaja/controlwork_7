@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}<title>Guestbook Entries</title>{% endblock %}
+
+{% block content %}
+
+<div class="row mt-3">
+    {% for record in records %}
+        <div class="col-12 mb-3">
+            <div class="card border-2">
+                <div class="card-body">
+                    <h5 class="card-title d-flex justify-content-between align-items-center">
+                        {{ record.author_name }} ({{ record.author_email }})
+                        <div>
+                            <a href="{% url 'webapp:guestbook-update' record.pk %}" class="btn btn-outline-primary btn-sm" title="Edit">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a href="{% url 'webapp:guestbook-delete' record.pk %}" class="btn btn-outline-danger btn-sm" title="Delete">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </h5>
+                    <p class="card-text">{{ record.text }}</p>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>No guestbook entries.</p>
+    {% endfor %}
+</div>
+{% endblock %}
